@@ -232,13 +232,26 @@ async function showDiscordIdentityPhoto(host,session,linkedAvatar){
  if(host.isConnected)host.textContent=initial;
 }
 
+let orgFleetAssets=[];
+async function openFleetAssets(){
+ const dialog=document.getElementById("orgFleetAssetsDialog");if(!dialog)return;
+ const list=dialog.querySelector(".ssc-ship-grid");list.textContent="Loading fleet assets…";if(!dialog.open)dialog.showModal();
+ orgFleetAssets=[];await loadFleetReadiness();
+ const filters=dialog.querySelector(".ssc-hangar-filters");const [search,size,role,career]=filters.children;
+ for(const [el,field,label] of [[size,"size_class","All sizes"],[role,"role","All roles"],[career,"career","All careers"]]){el.replaceChildren(new Option(label,""));for(const v of catalogueOptions(field))el.add(new Option(v,v));}
+ search.value="";let page=1;
+ const renderAssets=()=>{const rows=orgFleetAssets.map(s=>({...s,info:shipDetails(s.ship_model),owner:crewCallsign(state.crew.find(p=>p.user_id===s.user_id))})).filter(s=>(!size.value||s.info.size_class===size.value)&&(!role.value||String(s.info.role||"").split(",").map(v=>v.trim()).includes(role.value))&&(!career.value||s.info.career===career.value)&&[s.ship_model,s.ship_name,s.owner].join(" ").toLowerCase().includes(search.value.toLowerCase())).sort((a,b)=>a.ship_model.localeCompare(b.ship_model));const pages=Math.max(1,Math.ceil(rows.length/9));page=Math.min(page,pages);list.replaceChildren();dialog.querySelector("[data-asset-count]").textContent=rows.reduce((n,s)=>n+s.quantity,0)+" contributed vessels";for(const s of rows.slice((page-1)*9,page*9)){const card=document.createElement("article");card.className="ssc-ship-card";card.innerHTML='<strong>'+esc(s.ship_model)+(s.quantity>1?' × '+s.quantity:'')+'</strong><small>'+esc(s.ship_name||"Unnamed")+'</small><small class="ssc-size-label">'+esc(s.info.size_class)+'</small><div class="ssc-ship-meta"><div><small>ROLE</small><span>'+esc(s.info.role||"—")+'</span></div><div><small>CAREER</small><span>'+esc(s.info.career||"—")+'</span></div></div><small>OWNER · '+esc(s.owner)+'</small>';list.append(card)}if(!rows.length)list.textContent="No matching contributed vessels.";const pager=dialog.querySelector(".ssc-fleet-pager");pager.replaceChildren();if(pages>1){const prev=document.createElement("button"),next=document.createElement("button"),label=document.createElement("span");prev.className=next.className="ghost";prev.textContent="PREVIOUS";next.textContent="NEXT";label.textContent=page+" / "+pages;prev.disabled=page===1;next.disabled=page===pages;prev.onclick=()=>{page--;renderAssets()};next.onclick=()=>{page++;renderAssets()};pager.append(prev,label,next)}};
+ for(const el of filters.children){el.oninput=()=>{page=1;renderAssets()};}renderAssets();
+}
+document.getElementById("openFleetAssets")?.addEventListener("click",()=>void openFleetAssets());
+document.getElementById("closeFleetAssets")?.addEventListener("click",()=>document.getElementById("orgFleetAssetsDialog").close());
 async function loadFleetReadiness(){
  const host=document.getElementById("fleetReadinessData");if(!host)return;
  try{
- const [orgs,members,ships]=await Promise.all([sb.from("coalition_organisations").select("id").eq("tag","JMBN").single(),sb.from("coalition_memberships").select("user_id,organisation_id"),sb.from("coalition_personal_fleet").select("user_id,ship_model,quantity").eq("available_for_operations",true),loadShipCatalogue(sb)]);
+ const [orgs,members,ships]=await Promise.all([sb.from("coalition_organisations").select("id").eq("tag","JMBN").single(),sb.from("coalition_memberships").select("user_id,organisation_id"),sb.from("coalition_personal_fleet").select("id,user_id,ship_model,ship_name,quantity").eq("available_for_operations",true),loadShipCatalogue(sb)]);
  if(orgs.error||members.error||ships.error)throw orgs.error||members.error||ships.error;
  const ids=new Set(members.data.filter(m=>m.organisation_id===orgs.data.id).map(m=>m.user_id));const fleet=ships.data.filter(s=>ids.has(s.user_id));
- const counts=new Map();for(const ship of fleet){const size=classifyShip(ship.ship_model);counts.set(size,(counts.get(size)||0)+ship.quantity)}
+ orgFleetAssets=fleet;const counts=new Map();for(const ship of fleet){const size=classifyShip(ship.ship_model);counts.set(size,(counts.get(size)||0)+ship.quantity)}
  const total=fleet.reduce((n,s)=>n+s.quantity,0);const owners=new Set(fleet.map(s=>s.user_id)).size;
  host.innerHTML='<div class="fr-stats"><div><small>AVAILABLE VESSELS</small><b>'+total+'</b></div><div><small>SHIP CONTRIBUTORS</small><b>'+owners+'</b></div></div>';
  const classes=["Capital","Large","Medium","Small","Snub","Vehicle","Ground","Unclassified"];const max=Math.max(1,...counts.values());for(const size of classes){if((size==="Ground"||size==="Unclassified")&&!counts.has(size))continue;const n=counts.get(size)||0;const row=document.createElement("div");row.className="fr-row";row.innerHTML='<span>'+esc(size==="Vehicle"?"Vehicles":size)+'</span><span class="fr-track"><i style="width:'+n/max*100+'%"></i></span><b>'+n+'</b>';host.append(row)}
