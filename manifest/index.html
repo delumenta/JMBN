@@ -617,7 +617,7 @@ html.jmbn-session-pending #jmbn-auth-gate { display:flex; }
     <section class="panel span2"><div class="panel-head"><div><p class="eyebrow">SIGNAL TRAFFIC</p><h3>Announcements</h3></div></div><div class="v3-signal-layout"><div class="v3-signal-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h4l10-5v14L7 14H3z"/><path d="m7 14 2 6h3l-2.4-5M20 9c1 1.5 1 4.5 0 6"/></svg></div><div id="announcements" class="feed skeleton"></div></div></section>
     
 
-<section class="panel" id="fleetReadinessPanel"><div class="panel-head"><div><p class="eyebrow">STRATEGIC ASSETS</p><h3>Fleet Readiness</h3></div><span class="eyebrow">FLEET REGISTRY</span></div><div id="fleetReadinessData" aria-live="polite">Loading fleet registry…</div><button class="text-btn fr-link" data-go="fleet">VIEW FLEET DEPLOYMENT →</button></section>
+<section class="panel" id="fleetReadinessPanel"><div class="panel-head"><div><p class="eyebrow">STRATEGIC ASSETS</p><h3>Fleet Readiness</h3></div><span class="eyebrow">FLEET REGISTRY</span></div><div id="fleetReadinessData" aria-live="polite">Loading fleet registry…</div><button class="text-btn fr-link" id="openFleetAssets" type="button">VIEW FLEET ASSETS →</button></section>
   </div>
 </section>
 <section id="operations" class="view"><div class="operations-hero"><div class="section-status"><span><i class="pulse"></i> OPERATIONS NETWORK</span><span id="opCount">0 FILES</span></div><div class="view-intro"><div><p class="eyebrow">OPERATIONS DATABASE</p><h2>OPERATIONS</h2><p>Deployments, resources and mission activity at a glance.</p></div><button class="primary" id="refreshOps">REFRESH FEED</button></div></div><div class="toolbar"><input id="opSearch" placeholder="Search operation, origin, destination…"><div class="seg"><button class="active" data-opfilter="all">ALL</button><button data-opfilter="operations">OPS</button><button data-opfilter="resource">RESOURCE</button></div></div><div id="operationsGrid" class="op-status-groups"></div></section>
@@ -669,5 +669,6 @@ html.jmbn-session-pending #jmbn-auth-gate { display:flex; }
  update(false,false);
 })();
 </script>
-<script type="module" src="app.js?v=20261207-fleet-readiness1"></script>
+<dialog id="orgFleetAssetsDialog" class="ssc-hangar-dialog"><section class="panel ssc-personal-fleet"><button class="ghost ssc-hangar-close" id="closeFleetAssets" type="button">CLOSE ×</button><div class="panel-head"><div><p class="eyebrow">JMBN // STRATEGIC ASSETS</p><h3>Fleet Assets</h3><small data-asset-count></small></div></div><div class="ssc-hangar-filters"><input type="search" placeholder="Search vessels or owners" aria-label="Search vessels or owners"><select aria-label="Size"></select><select aria-label="Role"></select><select aria-label="Career"></select></div><div class="ssc-ship-grid"></div><div class="ssc-fleet-pager"></div></section></dialog>
+<script type="module" src="app.js?v=20261207-fleet-assets1"></script>
 </body></html>
