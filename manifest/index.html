@@ -608,7 +608,7 @@ html.jmbn-session-pending #jmbn-auth-gate { display:flex; }
     <article><small><span class="v2-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 19v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 19v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>PERSONNEL</small><b id="mCrew">—</b><span>registered crew</span></article>
     <article><small><span class="v2-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg></span>ACTIVE DUTY</small><b id="mActive">—</b><span>available personnel</span></article>
     <article><small><span class="v2-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2M8 18h2"/></svg></span>UPCOMING OPS</small><b id="mOps">—</b><span>scheduled missions</span></article>
-    <article><small><span class="v2-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="m8 13-2 9 6-3 6 3-2-9M12 4.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 10.5l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4Z"/></svg></span>CERTIFICATIONS</small><b id="mCerts">—</b><span>training catalogue</span></article>
+    <article><small><span class="v2-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>OPERATIONAL HOURS</small><b id="mOpHours">—</b><span>total deployment hours</span></article>
   </div>
   <div class="dashboard-grid">
     <section class="panel span2"><div class="panel-head"><div><p class="eyebrow">OPERATIONS BOARD</p><h3>Next deployments</h3></div><button class="text-btn" data-go="operations">ALL OPERATIONS →</button></div><div id="opPreview" class="op-list skeleton"></div></section>
@@ -670,5 +670,5 @@ html.jmbn-session-pending #jmbn-auth-gate { display:flex; }
 })();
 </script>
 <dialog id="orgFleetAssetsDialog" class="ssc-hangar-dialog"><section class="panel ssc-personal-fleet"><button class="ghost ssc-hangar-close" id="closeFleetAssets" type="button">CLOSE ×</button><div class="panel-head"><div><p class="eyebrow">JMBN // STRATEGIC ASSETS</p><h3>Fleet Assets</h3><small data-asset-count></small></div></div><div class="ssc-hangar-filters"><input type="search" placeholder="Search vessels or owners" aria-label="Search vessels or owners"><select aria-label="Size"></select><select aria-label="Role"></select><select aria-label="Career"></select></div><div class="ssc-ship-grid"></div><div class="ssc-fleet-pager"></div></section></dialog>
-<script type="module" src="app.js?v=20261207-fleet-assets1"></script>
+<script type="module" src="app.js?v=20261211-operational-hours1"></script>
 </body></html>
