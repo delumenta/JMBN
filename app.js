@@ -5,6 +5,14 @@ const sb=window.jmbnClient||(window.jmbnClient=window.supabase.createClient(URL,
 let state={missions:[],crew:[],certs:[],announcements:[],profile:null,mySignups:[]};
 function missionEnd(m){const start=new Date(m?.start_time||0);const hrs=Math.max(Number(m?.hours)||0,0);return new Date(start.getTime()+hrs*3600000)}
 function missionLocked(m){return !!m?.start_time&&new Date()>=missionEnd(m)}
+function totalOperationalHours(missions){
+  return missions.reduce((sum,m)=>{
+    const hours=Number(m.hours);
+    const status=String(m.status||"").trim().toLowerCase();
+    if(!Number.isFinite(hours)||hours<=0||/^(cancel(?:led|ed)?|abort(?:ed)?)$/.test(status)||!missionLocked(m))return sum;
+    return sum+hours;
+  },0);
+}
 function isAttendingSignup(s){return s?.attendance_confirmed===true}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -293,7 +301,7 @@ async function load(){
  ]);
  const handleByUser=new Map((discordLinks.data||[]).map(x=>[x.user_id,x.handle]));
  const avatarByUser=new Map((discordLinks.data||[]).map(x=>[x.user_id,x.avatar_url||""]));
- state.profile={...(prof.data||{}),discord_handle:handleByUser.get(uid)||""};state.missions=missions.data||[];state.crew=(crew.data||[]).map(p=>({...p,discord_handle:handleByUser.get(p.user_id)||"",discord_avatar_url:avatarByUser.get(p.user_id)||""}));state.certs=certs.data||[];state.announcements=ann.data||[];state.mySignups=mySignups.data||[];
+ state.profile={...(prof.data||{}),discord_handle:handleByUser.get(uid)||""};state.missions=missions.data||[];state.missionsLoadFailed=!!missions.error;state.crew=(crew.data||[]).map(p=>({...p,discord_handle:handleByUser.get(p.user_id)||"",discord_avatar_url:avatarByUser.get(p.user_id)||""}));state.certs=certs.data||[];state.announcements=ann.data||[];state.mySignups=mySignups.data||[];
  updateMemberNotices();
  const name=state.profile.display_name||state.profile.handle||session.user.user_metadata?.full_name||session.user.email?.split("@")[0]||"CREW";
  $("#userName").textContent=name.toUpperCase();
@@ -420,7 +428,7 @@ async function setDutyStatus(status){
 
 function render(){
  const active=state.crew.filter(p=>p.availability_status!=="awol").length, awol=state.crew.length-active, pct=state.crew.length?Math.round(active/state.crew.length*100):0;
- $("#mCrew").textContent=state.crew.length;$("#mActive").textContent=active;$("#mOps").textContent=state.missions.filter(m=>!m.start_time||new Date(m.start_time)>=new Date()).length;$("#mCerts").textContent=state.certs.length;
+ $("#mCrew").textContent=state.crew.length;$("#mActive").textContent=active;$("#mOps").textContent=state.missions.filter(m=>!m.start_time||new Date(m.start_time)>=new Date()).length;const hoursMetric=$("#mOpHours");if(hoursMetric)hoursMetric.textContent=state.missionsLoadFailed?"—":totalOperationalHours(state.missions).toLocaleString("en-SG",{maximumFractionDigits:2});else if($("#mCerts"))$("#mCerts").textContent=state.certs.length;
  $("#opCount").textContent=state.missions.length+" FILE"+(state.missions.length===1?"":"S");$("#crewCount").textContent=state.crew.length+" RECORD"+(state.crew.length===1?"":"S");
  const upcoming=state.missions.filter(m=>!m.start_time||new Date(m.start_time)>=new Date()).sort((a,b)=>new Date(a.start_time||8640000000000000)-new Date(b.start_time||8640000000000000))[0];
  $("#nextOpTitle").textContent=upcoming?.title||"NO DEPLOYMENT SCHEDULED";$("#nextOpTitle").dataset.mission=upcoming?.id||"";$("#nextOpTitle").disabled=!upcoming;$("#nextOpWhen").textContent=upcoming?.start_time?(fmtDate(upcoming.start_time)+" / "+fmtTime(upcoming.start_time)):"STANDING BY";$("#nextOpOpen").dataset.mission=upcoming?.id||"";$("#nextOpOpen").style.visibility=upcoming?"visible":"hidden";
