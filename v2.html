@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="v2.css">
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-</head><body>
+<style id="certifications-temporarily-hidden">.personnel-side-panels{grid-template-columns:minmax(0,1fr)!important}.personnel-side-panels .personnel-favorite-section{min-height:0!important}.profile-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media(max-width:600px){.profile-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}</style></head><body>
 <div class="scan"></div>
 <aside class="rail">
   <a class="brand" href="#"><span class="sig"><img src="https://static.wixstatic.com/media/08ea88_820ac3bc561d4233ad73a7af859f28bf~mv2.png" alt="JMBN"></span><span><b>JMBN</b><small>MANIFEST</small></span></a>
@@ -14,7 +14,7 @@
     <button class="nav active" data-view="command"><i>⌂</i><span>Command</span></button>
     <button class="nav" data-view="operations"><i>◇</i><span>Operations</span></button>
     <button class="nav" data-view="crew"><i>◉</i><span>Crew</span></button>
-    <a class="nav" href="academy.html"><i>△</i><span>Academy</span></a>
+    
     <button class="nav" data-view="records"><i>▤</i><span>Records</span></button><button class="nav" data-view="profile"><i>◎</i><span>Profile</span></button>
   </nav>
   <div class="rail-bottom"><span class="pulse"></span><small>JMBN NETWORK</small><b id="net">CONNECTING</b></div>
@@ -26,13 +26,13 @@
 </header>
 <main>
 <section id="command" class="view active">
-<div class="ux-intro"><div><span class="ux-kicker">YOUR CREW HUB</span><h2>Good to have you aboard.</h2><p>Check your duty status, respond to your next operation and get back into the verse.</p></div><div class="ux-quick"><button data-go="operations">FIND AN OPERATION →</button><button data-go="crew">SEE THE CREW →</button><a href="academy.html">OPEN ACADEMY →</a></div></div>
+<div class="ux-intro"><div><span class="ux-kicker">YOUR CREW HUB</span><h2>Good to have you aboard.</h2><p>Check your duty status, respond to your next operation and get back into the verse.</p></div><div class="ux-quick"><button data-go="operations">FIND AN OPERATION →</button><button data-go="crew">SEE THE CREW →</button></div></div>
   <section id="welcomePanel" class="welcome-panel">
     <button id="welcomeProfile" class="welcome-person">
       <span id="welcomeRankArt" class="welcome-rank-art"></span>
       <span class="welcome-copy"><small>PERSONNEL ONLINE</small><strong>WELCOME BACK, <span id="welcomeRank">CREW</span> <span id="welcomeName">—</span></strong><em>OPEN PERSONNEL DOSSIER →</em>
         <span id="welcomeProgress" class="welcome-progress" hidden>
-          <span class="welcome-progress-rank"><b id="welcomeCurrentRank">—</b><i>→</i><b id="welcomeNextRank">—</b><small id="welcomeProgressPct">0%</small></span>
+          <span class="welcome-progress-rank"><b id="welcomeCurrentRank">—</b><i>→</i><b id="welcomeNextRank">—</b><small id="welcomeProgressPct" title="Operational progress based on missions and hours">0%</small></span>
           <span class="welcome-progress-bar"><i id="welcomeProgressBar"></i></span>
           <span id="welcomeRequirements" class="welcome-progress-req"></span>
         </span></span>
@@ -48,7 +48,7 @@
   <div class="hero">
     <img src="assets/supabase/JMBNR/09.png" alt="">
     <div class="hero-shade"></div><div class="hero-grid"></div>
-    <div class="hero-copy"><div class="live-kicker"><span class="pulse"></span> LIVE COMMAND PICTURE</div><p class="eyebrow">FLEET STATUS / LIVE MANIFEST</p><h2>READY THE CREW.</h2><p>One operational picture for missions, personnel, training and readiness.</p>
+    <div class="hero-copy"><div class="live-kicker"><span class="pulse"></span> LIVE COMMAND PICTURE</div><p class="eyebrow">FLEET STATUS / LIVE MANIFEST</p><h2>READY THE CREW.</h2><p>One operational picture for missions, personnel and readiness.</p>
       <div class="hero-actions"><button class="primary" data-go="operations">VIEW OPERATIONS</button><button class="ghost" data-go="crew">OPEN MANIFEST</button></div>
     </div>
     
@@ -57,7 +57,7 @@
     <article><small>PERSONNEL</small><b id="mCrew">—</b><span>registered crew</span></article>
     <article><small>ACTIVE DUTY</small><b id="mActive">—</b><span>available personnel</span></article>
     <article><small>UPCOMING OPS</small><b id="mOps">—</b><span>scheduled missions</span></article>
-    <article><small>CERTIFICATIONS</small><b id="mCerts">—</b><span>training catalogue</span></article>
+    <article><small>OPERATIONAL HOURS</small><b id="mOpHours">—</b><span>total deployment hours</span></article>
   </div>
   <div class="dashboard-grid">
     <section class="panel span2"><div class="panel-head"><div><p class="eyebrow">OPERATIONS BOARD</p><h3>Next deployments</h3></div><button class="text-btn" data-go="operations">ALL OPERATIONS →</button></div><div id="opPreview" class="op-list skeleton"></div></section>
@@ -68,7 +68,7 @@
 <div class="command-admin-content">
   <p class="eyebrow"><span class="command-admin-mark">▣</span> OFFICER ACCESS // COMMAND SYSTEMS</p>
   <h3 id="adminConsoleTitle">Admin Console</h3>
-  <p>Manage personnel, rank progression and certifications.</p>
+  <p>Manage personnel and rank progression.</p>
   <a class="command-admin-cta" href="admins.html">OPEN ADMIN CONSOLE <span aria-hidden="true">↗</span></a>
 </div>
 </section>
@@ -82,5 +82,5 @@
 <footer><span>JMBN MANIFEST SYSTEM</span><span id="syncText">Awaiting secure session</span><span>BUILD // ONTHEGO</span></footer>
 </div>
 <div id="detailBackdrop" class="detail-backdrop"></div><aside id="detailDrawer" class="detail-drawer"><button id="detailClose" class="detail-close">×</button><div id="detailBody"></div></aside><div id="toast" class="toast"></div>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=20261211-hide-certs1"></script>
 </body></html>

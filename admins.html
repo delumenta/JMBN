@@ -515,7 +515,7 @@ button:hover{
 }
 </style>
 <link rel="stylesheet" href="admin-theme.css?v=3">
-</head>
+<style id="certifications-temporarily-hidden">.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:520px){.kpis{grid-template-columns:1fr}}</style></head>
 <body>
 
 <!-- header2.html matches the shared member header -->
@@ -526,7 +526,7 @@ button:hover{
   <section class="panel main-panel">
     <div class="hd">
       <h2>Member Management</h2>
-      <span class="small">View activity • Manage ranks • Grant certs</span>
+      <span class="small">View activity • Manage ranks</span>
     </div>
     <div class="body">
       <div class="main-grid">
@@ -875,7 +875,7 @@ async function openMember(userId, rowEl){
     <div class="kpis">
       <div class="kpi"><h4>Total Missions</h4><div class="val" id="k_mis">—</div></div>
       <div class="kpi"><h4>Total Hours</h4><div class="val" id="k_hrs">—</div></div>
-      <div class="kpi"><h4>Owned Certs</h4><div class="val" id="k_cer">—</div></div>
+      <div class="kpi" hidden style="display:none!important"><h4>Owned Certs</h4><div class="val" id="k_cer">—</div></div>
     </div>
 
     <div class="pb">
@@ -888,18 +888,18 @@ async function openMember(userId, rowEl){
       <div class="bar"><div id="pbHrs" class="fill" style="width:0%"></div></div>
       <div class="val" id="vHrs">—</div>
     </div>
-    <div class="pb">
+    <div class="pb" hidden style="display:none!important">
       <div class="label">Certifications</div>
       <div class="bar"><div id="pbCer" class="fill" style="width:0%"></div></div>
       <div class="val" id="vCer">—</div>
     </div>
 
-    <div class="subpanel">
+    <div class="subpanel" hidden style="display:none!important">
       <div class="hd"><h3>Certifications</h3></div>
       <div class="body"><div id="certGrid" class="certGrid">Loading…</div></div>
     </div>
 
-    <div class="subpanel">
+    <div class="subpanel" hidden style="display:none!important">
       <div class="hd">
         <h3>Academy Instructor Authorisation</h3>
         <span id="instructorBadge" class="badge">Loading…</span>
@@ -917,7 +917,7 @@ async function openMember(userId, rowEl){
     </div>
 
 
-    <div class="subpanel">
+    <div class="subpanel" hidden style="display:none!important">
       <div class="hd">
         <h3>Certification Timeline</h3>
         <div>
@@ -972,8 +972,6 @@ async function openMember(userId, rowEl){
 
   await Promise.all([
     loadProgress(userId),
-    loadCerts(userId),
-    loadInstructorAuthorisations(userId),
     loadMissions(userId)
   ])
 
@@ -1038,7 +1036,7 @@ async function loadProgress(uid){
         <div class="small">
           Targets • M:${prog?.missions_target ?? 0}
           • H:${prog?.hours_target ?? 0}
-          • C:${prog?.certification_target ?? 0}
+
         </div>
         <label class="small" style="display:flex;align-items:center;gap:6px;margin-top:4px;">
           Role:
